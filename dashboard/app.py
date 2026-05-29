@@ -27,7 +27,10 @@ def load_data():
     if os.path.exists(CSV_PATH):
         try:
             df = pd.read_csv(CSV_PATH)
-            # Eğer generation None ise (Random Search vb.) iteration'ı temel al
+            # Güvenlik amacıyla yalnızca modern 5 algoritmayı kabul et
+            allowed_algos = ["PSO", "GWO", "DE", "DBO", "ZOA"]
+            df = df[df["algorithm"].isin(allowed_algos)]
+            # Eğer generation None ise iteration'ı temel al
             df['step'] = df.apply(lambda x: x['generation'] if str(x['generation']) != 'None' else x['iteration'], axis=1)
             return df
         except: return None
